@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoderArmy Clone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Setup & Variables --- */
+        :root {
+            --bg-color: #0d0c1c;
+            --primary-purple: #8e44ad;
+            --secondary-purple: #4a216f;
+            --text-color: #ffffff;
+            --text-muted: #a9a9a9;
+            --card-bg: #1a1a2e;
+            --border-color: #3a3a5a;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.5rem; }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: var(--primary-purple);
+        }
+
+        .btn-primary {
+            background-image: linear-gradient(to right, #8e44ad, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(142, 68, 173, 0.3);
+        }
+
+        /* --- Header --- */
+        .header {
+            position: sticky; top: 0; width: 100%; z-index: 1000;
+            background-color: rgba(13, 12, 28, 0.85); backdrop-filter: blur(10px);
+        }
+        .top-banner {
+            background-color: #1a1a2e; color: white; text-align: center;
+            padding: 8px; font-size: 0.9rem; display: flex;
+            justify-content: center; align-items: center; gap: 20px;
+        }
+        .btn-see {
+            background: var(--primary-purple); color: white; border: none;
+            padding: 4px 12px; border-radius: 5px; cursor: pointer;
+        }
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 5%; border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 40px; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 1rem;
+            font-weight: 500; padding: 10px 20px; border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover { background-color: var(--secondary-purple); color: var(--text-color); }
+        .nav-links a.active { background-color: var(--primary-purple); color: white; }
+
+        /* --- Profile Icon Animation --- */
+        .profile-icon img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease-in-out;
+        }
+
+        .profile-icon img:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 0 20px var(--primary-purple), 0 0 30px var(--secondary-purple);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            min-height: 90vh;
+            padding-top: 50px;
+            padding-bottom: 50px;
+            text-align: left;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin-bottom: 30px;
+        }
+
+        .hero-socials {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .hero-socials a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        .hero-socials a:hover {
+            color: var(--text-color);
+            background-color: var(--primary-purple);
+            border-color: var(--primary-purple);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn-secondary-alt-link {
+            text-decoration: none;
+        }
+
+        .btn-secondary-alt {
+            position: relative; 
+            z-index: 1;
+            overflow: hidden; 
+            background: transparent;
+            border: none;
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            color: var(--text-muted);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.4s ease; 
+        }
+
+        .btn-secondary-alt i {
+            font-size: 1.5rem;
+            transition: transform 0.4s ease;
+        }
+
+        .btn-secondary-alt::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 200%; 
+            height: 100%;
+            background: linear-gradient(115deg, #8e44ad, #c0392b, #8e44ad);
+            z-index: -2;
+            animation: gradient-flow 4s linear infinite;
+        }
+
+        .btn-secondary-alt::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px;
+            width: calc(100% - 4px);
+            height: calc(100% - 4px);
+            background-color: var(--bg-color);
+            border-radius: 48px;
+            z-index: -1;
+            transition: opacity 0.4s ease;
+        }
+
+        .btn-secondary-alt:hover {
+            color: var(--text-color);
+        }
+
+        .btn-secondary-alt:hover i {
+            transform: scale(1.1);
+        }
+
+        .btn-secondary-alt:hover::after {
+            opacity: 0;
+        }
+
+        @keyframes gradient-flow {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .hero-animation {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+        }
+
+        .hero-animation img {
+            margin: 0 auto;
+            height: 400px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            max-width: 100%;
+            box-shadow:
+                inset 0 -3em 3em rgb(0 200 0 / 30%),
+                0 0 0 2px white,
+                0.3em 0.3em 1em rgb(200 0 0 / 60%);
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s ease;
+        }
+
+        .hero-animation img:hover {
+            transform: scale(1.08) rotateY(15deg) translateZ(50px);
+            box-shadow:
+                inset 0 -3em 3em rgb(0 255 0 / 40%),
+                0 0 0 2px white,
+                0.5em 0.5em 2em rgb(255 0 0 / 70%),
+                0 0 50px var(--primary-purple);
+        }
+
+        /* --- Premium Courses Section --- */
+        .premium-courses h1 {
+            margin-bottom: 10px;
+        }
+        .divider {
+            width: 100px;
+            height: 4px;
+            background: var(--primary-purple);
+            margin: 0 auto 20px;
+            border-radius: 2px;
+        }
+        .premium-courses .subtitle {
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+        }
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+        }
+
+        .card-front {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            backface-visibility: hidden;
+        }
+
+        .card-front {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card-thumbnail {
+            position: relative;
+        }
+        .card-thumbnail img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .live-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: red;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        .card-content {
+            padding: 20px;
+            text-align: left;
+        }
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+        .level {
+            background: rgba(142, 68, 173, 0.2);
+            color: var(--primary-purple);
+            padding: 5px 10px;
+            border-radius: 50px;
+        }
+        .course-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .instructor {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        .description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* --- ✨ FIXED ✨ Back of Premium Course Card (Hover View) --- */
+        .course-card .card-back { /* Made selector more specific */
+            opacity: 0;
+            transform: translateY(20px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            backface-visibility: hidden; /* Added for consistency */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .course-card .instructor-avatar { /* Made selector more specific */
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-purple);
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .course-card .card-back h4 { /* Made selector more specific */
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .course-card .learn-list { /* Made selector more specific */
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .course-card .learn-list li { /* Made selector more specific */
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .course-card .learn-list li i { /* Made selector more specific */
+            color: var(--primary-purple);
+            margin-right: 10px;
+        }
+
+        .course-card .card-back .btn-primary { /* Made selector more specific */
+            padding: 12px 35px;
+            text-decoration: none;
+        }
+
+        /* --- ✨ FIXED ✨ Premium Card Hover State Logic --- */
+        .course-card:hover .card-front {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        .course-card:hover .card-back { /* Made selector more specific */
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* --- CTA Section --- */
+        .cta-section button a {
+            text-decoration: none;
+        }
+
+        .cta-section h2 {
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* --- ✨ NEW & ENHANCED ✨ Free Tutorials Section --- */
+        .tutorials-section { margin-top: 50px; padding: 80px 10%; text-align: center; }
+
+        .tutorials-section h2, .tutorials-section .subtitle {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .tutorials-section .subtitle { animation-delay: 0.2s; }
+
+        .tutorial-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+
+        .tutorial-card-wrapper {
+            perspective: 1200px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+            transition: transform 0.4s ease; /* Transition for the lift effect */
+            z-index: 10;
+        }
+
+        /* New Hover Effect: Lifts the card up */
+        .tutorial-card-wrapper:hover {
+            transform: translateY(-10px);
+        }
+
+        .tutorial-card-wrapper:nth-child(1) { animation-delay: 0.4s; }
+        .tutorial-card-wrapper:nth-child(2) { animation-delay: 0.6s; }
+        .tutorial-card-wrapper:nth-child(3) { animation-delay: 0.8s; }
+        .tutorial-card-wrapper:nth-child(4) { animation-delay: 1.0s; }
+
+        .flipper-checkbox { display: none; }
+        .flipper-checkbox + label { cursor: pointer; display: block; }
+
+        .tutorial-card {
+            position: relative; width: 100%; height: 300px;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1), box-shadow 0.4s ease; /* Added box-shadow transition */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* New Hover Effect: Adds a purple glow */
+        .tutorial-card-wrapper:hover .tutorial-card {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6), 0 0 20px var(--secondary-purple);
+        }
+
+        .flipper-checkbox:checked + label .tutorial-card { transform: rotateY(180deg); }
+
+        .tutorial-card .card-face { /* Made selector more specific */
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; padding: 25px;
+            border-radius: 15px; background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transform: translateZ(1px);
+        }
+
+        .card-icon { font-size: 3rem; color: var(--primary-purple); margin-bottom: 20px; }
+        .tutorial-card .card-face h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--text-color); } /* Made selector specific */
+        .tutorial-card .card-face p { font-size: 0.9rem; color: var(--text-muted); } /* Made selector specific */
+
+        .tutorial-card .card-back { /* Made selector more specific */
+            transform: rotateY(180deg) translateZ(1px);
+        }
+        .tutorial-card .card-back h4 { color: var(--primary-purple); font-size: 1.2rem; margin-bottom: 15px; } /* Made selector specific */
+        .tutorial-card .card-back ul { list-style: none; padding: 0; margin-bottom: 20px; text-align: left; } /* Made selector specific */
+        .tutorial-card .card-back li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px; } /* Made selector specific */
+        .tutorial-card .card-back .btn-secondary { margin-top: auto; padding: 10px 25px; } /* Made selector specific */
+
+
+        /* --- Instructor Section --- */
+        .instructor-section .subtitle, 
+        .instructor-section > p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .instructor-card {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-top: 50px;
+            text-align: left;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        .instructor-photo {
+            position: relative;
+        }
+
+        .instructor-photo img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 5px solid var(--primary-purple);
+            object-fit: cover;
+        }
+        .instructor-photo::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-purple);
+            filter: blur(10px);
+            opacity: 0.7;
+        }
+
+        .instructor-details h3 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .instructor-titles {
+            display: flex;
+            gap: 20px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .instructor-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tag {
+            background: var(--secondary-purple);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+        .instructor-bio {
+            margin-bottom: 30px;
+        }
+        .instructor-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--primary-purple);
+            color: var(--primary-purple);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .slider-dots {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+        }
+        .dot.active {
+            background: var(--primary-purple);
+        }
+
+        /* --- Career Guidance Section --- */
+        .career-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-align: left;
+            min-height: 70vh;
+        }
+        .career-content {
+            flex: 1;
+            z-index: 5;
+        }
+        .career-content h2, .career-content p, .career-content ul {
+            margin-bottom: 20px;
+        }
+        .career-content ul {
+            list-style: none;
+        }
+        .career-content li {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+        .career-content i {
+            color: var(--primary-purple);
+            margin-right: 10px;
+        }
+
+        /* --- 3D SPHERE ANIMATION STYLES --- */
+        .logo-sphere-container {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .logo-sphere {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            transform-style: preserve-3d;
+            animation: spin 25s linear infinite;
+            transition: animation-duration 1s ease-out;
+        }
+
+        .logo-sphere:hover {
+            animation-duration: 100s;
+        }
+
+        @keyframes spin {
+            from { transform: rotateY(0deg) rotateX(5deg); }
+            to { transform: rotateY(360deg) rotateX(5deg); }
+        }
+
+        .logo-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-item img {
+            height: 45px;
+            width: 45px;
+            object-fit: contain;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .logo-item:hover img {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .logo-item:nth-child(1) { transform: rotateY(9deg) translateZ(220px); }
+        .logo-item:nth-child(2) { transform: rotateY(18deg) translateZ(220px); }
+        .logo-item:nth-child(3) { transform: rotateY(27deg) translateZ(220px); }
+        .logo-item:nth-child(4) { transform: rotateY(36deg) translateZ(220px); }
+        .logo-item:nth-child(5) { transform: rotateY(45deg) translateZ(220px); }
+        .logo-item:nth-child(6) { transform: rotateY(54deg) translateZ(220px); }
+        .logo-item:nth-child(7) { transform: rotateY(63deg) translateZ(220px); }
+        .logo-item:nth-child(8) { transform: rotateY(72deg) translateZ(220px); }
+        .logo-item:nth-child(9) { transform: rotateY(81deg) translateZ(220px); }
+        .logo-item:nth-child(10) { transform: rotateY(90deg) translateZ(220px); }
+        .logo-item:nth-child(11) { transform: rotateY(99deg) translateZ(220px); }
+        .logo-item:nth-child(12) { transform: rotateY(108deg) translateZ(220px); }
+        .logo-item:nth-child(13) { transform: rotateY(117deg) translateZ(220px); }
+        .logo-item:nth-child(14) { transform: rotateY(126deg) translateZ(220px); }
+        .logo-item:nth-child(15) { transform: rotateY(135deg) translateZ(220px); }
+        .logo-item:nth-child(16) { transform: rotateY(144deg) translateZ(220px); }
+        .logo-item:nth-child(17) { transform: rotateY(153deg) translateZ(220px); }
+        .logo-item:nth-child(18) { transform: rotateY(162deg) translateZ(220px); }
+        .logo-item:nth-child(19) { transform: rotateY(171deg) translateZ(220px); }
+        .logo-item:nth-child(20) { transform: rotateY(180deg) translateZ(220px); }
+        .logo-item:nth-child(21) { transform: rotateY(189deg) translateZ(220px); }
+        .logo-item:nth-child(22) { transform: rotateY(198deg) translateZ(220px); }
+        .logo-item:nth-child(23) { transform: rotateY(207deg) translateZ(220px); }
+        .logo-item:nth-child(24) { transform: rotateY(216deg) translateZ(220px); }
+        .logo-item:nth-child(25) { transform: rotateY(225deg) translateZ(220px); }
+        .logo-item:nth-child(26) { transform: rotateY(234deg) translateZ(220px); }
+        .logo-item:nth-child(27) { transform: rotateY(243deg) translateZ(220px); }
+        .logo-item:nth-child(28) { transform: rotateY(252deg) translateZ(220px); }
+        .logo-item:nth-child(29) { transform: rotateY(261deg) translateZ(220px); }
+        .logo-item:nth-child(30) { transform: rotateY(270deg) translateZ(220px); }
+        .logo-item:nth-child(31) { transform: rotateY(279deg) translateZ(220px); }
+        .logo-item:nth-child(32) { transform: rotateY(288deg) translateZ(220px); }
+        .logo-item:nth-child(33) { transform: rotateY(297deg) translateZ(220px); }
+        .logo-item:nth-child(34) { transform: rotateY(306deg) translateZ(220px); }
+        .logo-item:nth-child(35) { transform: rotateY(315deg) translateZ(220px); }
+        .logo-item:nth-child(36) { transform: rotateY(324deg) translateZ(220px); }
+        .logo-item:nth-child(37) { transform: rotateY(333deg) translateZ(220px); }
+        .logo-item:nth-child(38) { transform: rotateY(342deg) translateZ(220px); }
+        .logo-item:nth-child(39) { transform: rotateY(351deg) translateZ(220px); }
+        .logo-item:nth-child(40) { transform: rotateY(360deg) translateZ(220px); }
+
+
+        /* Masked Text Section */
+        /* .logo-text-section {
+            padding: 100px 0;
+        } */
+        .logo-text-section {
+    padding: 120px 5%;
+    background-color: var(--bg-color);
+}
+.masked-text {
+    font-size: 12vw;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-align: center;
+    color: transparent;
+    background: linear-gradient(90deg, var(--secondary-purple), var(--primary-purple), #c0392b, var(--secondary-purple));
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+    animation: text-gradient-flow 10s linear infinite;
+}
+@keyframes text-gradient-flow {
+    0% { background-position-x: 0%; }
+    100% { background-position-x: 100%; }
+}
+
+
+
+        /* Contact Section */
+        .contact-section {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            background: var(--card-bg);
+        }
+        .contact-content {
+            flex: 1;
+            text-align: left;
+        }
+        .contact-content h2 {
+            margin-bottom: 15px;
+        }
+        .contact-content p {
+            margin-bottom: 30px;
+        }
+        .contact-image {
+            flex: 0.8;
+        }
+
+        .contact-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            border: 3px solid var(--secondary-purple);
+            box-shadow: 0 0 25px rgba(142, 68, 173, 0.3);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+                box-shadow: 0 15px 35px rgba(142, 68, 173, 0.4);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        form label {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        form input, form textarea {
+            background: #0d0c1c;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            color: var(--text-color);
+            font-family: var(--font-family);
+            font-size: 1rem;
+        }
+        form input::placeholder, form textarea::placeholder {
+            color: #555;
+        }
+        form button i {
+            margin-left: 10px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #000;
+            padding: 60px 10% 20px;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 2fr;
+            gap: 50px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .footer-col h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .footer-col h4::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-purple);
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+        }
+        .social-links {
+            margin-top: 20px;
+        }
+        .social-links a {
+            display: inline-block;
+            height: 40px;
+            width: 40px;
+            background-color: var(--card-bg);
+            margin-right: 10px;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+        .social-links a:hover {
+            background-color: var(--primary-purple);
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li:not(:last-child) {
+            margin-bottom: 10px;
+        }
+        .footer-col ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-col ul a:hover {
+            color: var(--primary-purple);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Responsive Styles --- */
+
+        @media (max-width: 1200px) {
+            .hero-section {
+                flex-direction: column;
+                text-align: center;
+                min-height: auto;
+                padding-top: 100px;
+            }
+            .hero-content {
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-socials, .hero-buttons {
+                justify-content: center;
+            }
+            .course-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tutorial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .career-section, .contact-section {
+                flex-direction: column;
+            }
+            .logo-sphere-container {
+                margin-top: 50px;
+            }
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .nav-links {
+                display: none;
+            }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .course-grid, .tutorial-grid {
+                grid-template-columns: 1fr;
+            }
+            .instructor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .instructor-details {
+                text-align: center;
+            }
+            .instructor-titles, .instructor-tags, .instructor-buttons {
+                justify-content: center;
+            }
+            .masked-text {
+                font-size: 15vw;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 5%;
+            }
+            .top-banner {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-col h4::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="home" class="main-wrapper">
+
+        <header class="header">
+            <div class="top-banner">
+                <p>Army CSS Hackathon 2025 - LIVE NOW! Ends in 4d 5h 43m</p>
+                <button class="btn-see">See</button>
+            </div>
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="#home">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 6v6c0 5.5 3.8 10.5 10 12 6.2-1.5 10-6.5 10-12V6L12 2z" fill="#8e44ad"/>
+                            <path d="M10 9l-3 3 3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14 9l3 3-3 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>CoderArmy</span>
+                    </a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#tutorials">Tutorials</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+                <div class="profile-icon">
+                     <img src="1000045222.jpg" alt="Profile Picture">
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <section style="margin-top: -40px;" class="hero-section">
+                <div class="hero-content">
+                    <h1>Be a part of our<br>Future!</h1>
+                    <p>A community of coders, making the world a better place. Learn, build, and grow with the best developers in the industry.</p>
+                    <div class="hero-socials">
+                        <a style="text-decoration: none;" href="https://www.linkedin.com/posts/sikandar-maurya-226b42318_html-css-frontenddevelopment-activity-7381236554603716608-s291?utm_source=share&utm_medium=member_android&rcm=ACoAAFCdVr4Bf6sqRGIaKJqHGhOpiWqzf-6cWjg"><i class="fab fa-linkedin-in"></i></a>
+                        <a style="text-decoration: none;" href="https://github.com/SikandarMaurya" target="_blank"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="hero-buttons">
+                        <button class="btn-primary">Start Paid Learning</button>
+                        <a href="https://youtube.com/@rohit_negi?si=KR9nuHCm9p2tGfI5" target="_blank" class="btn-secondary-alt-link">
+                            <button class="btn-secondary-alt"><i class="fas fa-play-circle"></i> Watch Demo</button>
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-animation">
+                    <img src="Gemini_Generated_Image_rwc6yqrwc6yqrwc6.png" alt="Futuristic coding animation">
+                </div>
+            </section>
+
+           <section id="course" class="premium-courses">
+                <h1>Our <span class="highlight">Premium</span> Courses</h1>
+                <div class="divider"></div>
+                <p class="subtitle">Discover our comprehensive learning programs designed by industry experts to advance your career and technical skills.</p>
+                
+                <div class="course-grid">
+                    <div class="course-card">
+                        <div class="card-front">
+                            <div class="card-thumbnail">
+                                <img src="webdev.png" alt="Web Development Course">
+                                <span class="live-badge">Live</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="course-meta">
+                                    <span class="level">BEGINNER TO ADVANCED</span>
+                                    <span class="lectures">120 lectures</span>
+                                </div>
+                                <h3>Web Development + Blockchain + System...</h3>
+                                <p class="instructor">By Rohit Negi & Aditya Tandon</p>
+                                <p class="description">Complete LIVE course covering Web Dev, Blockchain, System Design, DSA with industry-grade projects.</p>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <img src="🤫.jpg" alt="Instructor Rohit Negi" class="instructor-avatar">
+                            <h4>Rohit Negi</h4>
+                            <ul class="learn-list">
+                                <li><i class="fas fa-check-circle"></i> Master Full-Stack Development</li>
+                                <li><i class="fas fa-check-circle"></i> Understand Blockchain Concepts</li>
+                                <li><i class="fas fa-check-circle"></i> Learn System Design Principles</li>
+                                <li><i class="fas fa-check-circle"></i> Crack DSA Interviews</li>
+                            </ul>
+                            <a href="#" class="btn-primary">View Course</a>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="card-front">
+                            <div class="card-thumbnail">
+                                <img src="HLD.png" alt="HLD Course">
+                                <span class="live-badge">Live</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="course-meta">
+                                    <span class="level">BEGINNER <i class="fa-solid fa-arrow-right-long"></i> ADVANCE</span>
+                                    <span class="lectures">20 lectures</span>
+                                </div>
+                                <h3>High Level Design (HLD) Masterclass</h3>
+                                <p class="instructor">By Aditya Tandon</p>
+                                <p class="description">Deep dive into scalable systems architecture, real-world feature design, and comprehensive end-to-end HLD...</p>
+                            </div>
+                        </div>
+                         <div class="card-back">
+                            <img src="aditya_tandon.png" alt="Instructor Aditya Tandon" class="instructor-avatar">
+                            <h4>Aditya Tandon</h4>
+                            <ul class="learn-list">
+                                <li><i class="fas fa-check-circle"></i> Design Scalable Systems</li>
+                                <li><i class="fas fa-check-circle"></i> Real-world Architecture</li>
+                                <li><i class="fas fa-check-circle"></i> End-to-end HLD Case Studies</li>
+                                <li><i class="fas fa-check-circle"></i> Prepare for FAANG interviews</li>
+                            </ul>
+                            <a href="#" class="btn-primary">View Course</a>
+                        </div>
+                    </div>
+
+                    <div class="course-card">
+                         <div class="card-front">
+                            <div class="card-thumbnail">
+                                <img src="dsaPaid.png" alt="DSA Course">
+                            </div>
+                            <div class="card-content">
+                                <div class="course-meta">
+                                    <span class="level">BEGINNER TO ADVANCED</span>
+                                    <span class="lectures">200 lectures</span>
+                                </div>
+                                <h3>Data Structures & Algorithms (DSA)</h3>
+                                <p class="instructor">By Rohit Negi</p>
+                                <p class="description">Master DSA concepts and advanced problem solving techniques to crack FAANG interviews with confidence.</p>
+                            </div>
+                        </div>
+                         <div class="card-back">
+                            <img src="🤫.jpg" alt="Instructor Rohit Negi" class="instructor-avatar">
+                            <h4>Rohit Negi</h4>
+                            <ul class="learn-list">
+                                <li><i class="fas fa-check-circle"></i> Master DSA from Basics</li>
+                                <li><i class="fas fa-check-circle"></i> Advanced Problem Solving</li>
+                                <li><i class="fas fa-check-circle"></i> All Important Data Structures</li>
+                                <li><i class="fas fa-check-circle"></i> Ace FAANG Coding Rounds</li>
+                            </ul>
+                            <a href="#" class="btn-primary">View Course</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <h2>Ready to Start Your Learning Journey?</h2>
+                <p>Join thousands of students who have transformed their careers with our expert-designed courses.</p>
+                <button class="btn-primary"> <a href="#tutorials">Explore All Courses</a></button>
+            </section>
+
+            <section id="tutorials" class="tutorials-section">
+                <h2 style="margin-bottom: 20px;">Explore Our Free <span class="highlight">Tutorials</span></h2>
+                <p style="margin-bottom: 80px;" class="subtitle">Gain valuable skills with our collection of free, high-quality tutorials crafted by industry pros.</p>
+                <div class="tutorial-grid">
+                    
+                    <div class="tutorial-card-wrapper">
+                        <input type="checkbox" id="tut-card-1" class="flipper-checkbox">
+                        <label for="tut-card-1">
+                            <div class="tutorial-card">
+                                <div class="card-face card-front">
+                                    <i class="fas fa-code card-icon"></i>
+                                    <h3>DSA in C++</h3>
+                                    <p>Master Data Structures & Algorithms from scratch with our comprehensive C++ tutorial series.</p>
+                                </div>
+                                <div class="card-face card-back">
+                                    <h4>Key Topics</h4>
+                                    <ul>
+                                        <li>Arrays & Strings</li>
+                                        <li>Linked Lists</li>
+                                        <li>Trees & Graphs</li>
+                                        <li>Dynamic Programming</li>
+                                    </ul>
+                                    <span class="btn-secondary">Start Learning</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="tutorial-card-wrapper">
+                        <input type="checkbox" id="tut-card-2" class="flipper-checkbox">
+                        <label for="tut-card-2">
+                            <div class="tutorial-card">
+                                <div class="card-face card-front">
+                                    <i class="fab fa-react card-icon"></i>
+                                    <h3>MERN Stack</h3>
+                                    <p>Build powerful, full-stack web applications using MongoDB, Express, React, and Node.js.</p>
+                                </div>
+                                <div class="card-face card-back">
+                                    <h4>Project-Based</h4>
+                                      <ul>
+                                        <li>REST API Development</li>
+                                        <li>State Management</li>
+                                        <li>User Authentication</li>
+                                        <li>App Deployment</li>
+                                    </ul>
+                                    <span class="btn-secondary">Start Learning</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="tutorial-card-wrapper">
+                        <input type="checkbox" id="tut-card-3" class="flipper-checkbox">
+                        <label for="tut-card-3">
+                            <div class="tutorial-card">
+                                <div class="card-face card-front">
+                                    <i class="fas fa-sitemap card-icon"></i>
+                                    <h3>System Design</h3>
+                                    <p>Learn to design scalable, fault-tolerant systems. A crucial skill for senior engineering roles.</p>
+                                </div>
+                                <div class="card-face card-back">
+                                    <h4>Core Concepts</h4>
+                                      <ul>
+                                        <li>Scalability & Caching</li>
+                                        <li>Load Balancing</li>
+                                        <li>Databases & Sharding</li>
+                                        <li>API Design</li>
+                                    </ul>
+                                    <span class="btn-secondary">Start Learning</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="tutorial-card-wrapper">
+                        <input type="checkbox" id="tut-card-4" class="flipper-checkbox">
+                        <label for="tut-card-4">
+                            <div class="tutorial-card">
+                                <div class="card-face card-front">
+                                    <i class="fas fa-brain card-icon"></i>
+                                    <h3>Generative AI</h3>
+                                    <p>Dive into the world of AI and learn the fundamentals behind models like ChatGPT and Midjourney.</p>
+                                </div>
+                                <div class="card-face card-back">
+                                    <h4>What You'll Learn</h4>
+                                      <ul>
+                                        <li>Intro to LLMs</li>
+                                        <li>Prompt Engineering</li>
+                                        <li>API Integration</li>
+                                        <li>AI Ethics</li>
+                                    </ul>
+                                    <span class="btn-secondary">Start Learning</span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+
+                </div>
+                <button class="btn-primary" style="margin-top: 50px;">View All Tutorials</button>
+            </section>
+
+            <section  id="about" class="instructor-section">
+                 <h2>Meet Your <span class="highlight">Instructor</span></h2>
+                 <p>Learn from industry experts with real-world experience and proven track records</p>
+                 <div class="instructor-card">
+                     <div class="instructor-photo">
+                         <img src="🤫.jpg" alt="Rohit Negi">
+                     </div>
+                     <div class="instructor-details">
+                         <h3>Rohit Negi</h3>
+                         <div class="instructor-titles">
+                             <span>Founder & Lead Instructor</span>
+                             <span>Ex-@Uber</span>
+                         </div>
+                         <div class="instructor-tags">
+                             <span class="tag">IIT Graduate</span>
+                             <span class="tag">2 Cr+ Package</span>
+                             <span class="tag">Industry Expert</span>
+                         </div>
+                         <p class="instructor-bio">Heartfelt Problem Solver, Instructor, and Visionary Leader. Got Highest Placement in India of 2 Cr+. Post Graduate from IIT G, GATE-CSE'20 AIR - 202.</p>
+                         <div class="instructor-buttons">
+                             <button class="btn-primary"><a style="text-decoration: none;" href="#course">Start Learning</a></button>
+                             <button class="btn-secondary">Know More</button>
+                         </div>
+                     </div>
+                 </div>
+                 <div class="slider-dots">
+                     <span class="dot active"></span>
+                     <span class="dot"></span>
+                     <span class="dot"></span>
+                 </div>
+            </section>
+
+            <section class="career-section">
+                <div class="career-content">
+                    <h2>Unlock Your Career Potential with <span class="highlight">Our Expert Guidance</span></h2>
+                    <p>We help you get industry-ready with resources and guidance tailored to your career goals.</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Personalized Mentorship to Guide Your Career Path</li>
+                        <li><i class="fa-solid fa-check"></i> Career Resources & Industry Insights</li>
+                        <li><i class="fa-solid fa-check"></i> Hands-On Learning and Skill Enhancement</li>
+                        <li><i class="fa-solid fa-check"></i> Connect with a Strong Global Alumni Network</li>
+                    </ul>
+                </div>
+
+                <div class="logo-sphere-container">
+                    <div class="logo-sphere">
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/google/a9a9a9" alt="Google logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/meta/a9a9a9" alt="Meta logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/apple/a9a9a9" alt="Apple logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/amazon/a9a9a9" alt="Amazon logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/netflix/a9a9a9" alt="Netflix logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/samsung/a9a9a9" alt="Samsung logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/nvidia/a9a9a9" alt="Nvidia logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/intel/a9a9a9" alt="Intel logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/salesforce/a9a9a9" alt="Salesforce logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/cisco/a9a9a9" alt="Cisco logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/uber/a9a9a9" alt="Uber logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/airbnb/a9a9a9" alt="Airbnb logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/paypal/a9a9a9" alt="Paypal logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/intuit/a9a9a9" alt="Intuit logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/qualcomm/a9a9a9" alt="Qualcomm logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/typescript/a9a9a9" alt="TypeScript logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/javascript/a9a9a9" alt="JavaScript logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/react/a9a9a9" alt="React logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/nodedotjs/a9a9a9" alt="Node.js logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/express/a9a9a9" alt="Express.js logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/nextdotjs/a9a9a9" alt="Next.js logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/prisma/a9a9a9" alt="Prisma logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/amazonaws/a9a9a9" alt="AWS logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/postgresql/a9a9a9" alt="PostgreSQL logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/firebase/a9a9a9" alt="Firebase logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/vercel/a9a9a9" alt="Vercel logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/docker/a9a9a9" alt="Docker logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/git/a9a9a9" alt="Git logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/github/a9a9a9" alt="GitHub logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/figma/a9a9a9" alt="Figma logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/android/a9a9a9" alt="Android logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/kubernetes/a9a9a9" alt="Kubernetes logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/mongodb/a9a9a9" alt="MongoDB logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/python/a9a9a9" alt="Python logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/cplusplus/a9a9a9" alt="C++ logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/go/a9a9a9" alt="Go logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/rust/a9a9a9" alt="Rust logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/angular/a9a9a9" alt="Angular logo"></div>
+                        <div class="logo-item"><img src="https://cdn.simpleicons.org/vuedotjs/a9a9a9" alt="Vue.js logo"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section style="margin-top: -80px; margin-bottom: 80px;" class="logo-text-section">
+                <h1 class="masked-text">CODERARMY</h1>
+            </section>
+
+            <section id="contact" class="contact-section">
+                <div class="contact-content">
+                    <h2>Get In <span class="highlight">Touch</span></h2>
+                    <p>Have questions about our courses? Want to discuss your learning journey? We're here to help you succeed.</p>
+                    <form>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" placeholder="Enter your full name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" placeholder="Enter your email">
+                            </div>
+                        </div>
+                         <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" placeholder="Enter your phone numb...">
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <input type="text" id="subject" placeholder="What's this about?">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" rows="4" placeholder="Tell us more about your inquiry..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+                <div class="contact-image">
+                    <img src="contactmewebp.jpg" alt="Contact Illustration">
+                </div>
+            </section>
+        </main>
+        
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h4>CoderArmy</h4>
+                    <p>A community of coders, making the world a better place through technology and education.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                         <a style="text-decoration: none;" href="https://github.com/SikandarMaurya" target="_blank"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#tutorials">Tutorials</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Stay Connected</h4>
+                    <p>Don't let your dreams stay dreams. Build your skills with us and turn them into reality.</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Copyright © 2025 by CoderArmy | All Rights Reserved</p>
+            </div>
+        </footer>
+
+    </div>
+</body>
+</html>
